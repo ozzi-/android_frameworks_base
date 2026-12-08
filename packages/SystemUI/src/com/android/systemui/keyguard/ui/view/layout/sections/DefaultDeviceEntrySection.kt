@@ -124,10 +124,13 @@ constructor(
             widthPixels -= (insets.systemWindowInsetLeft + insets.systemWindowInsetRight).toFloat()
         }
         val heightPixels = bounds.bottom.toFloat()
-        val defaultDensity =
-            DisplayMetrics.DENSITY_DEVICE_STABLE.toFloat() /
+        // Use the current display density instead of the build-time stable density so the
+        // lock icon scales with the user's display-size / density setting and stays
+        // consistent with the other keyguard affordances.
+        val currentDensity =
+            context.resources.displayMetrics.densityDpi.toFloat() /
                 DisplayMetrics.DENSITY_DEFAULT.toFloat()
-        val iconRadiusPx = (defaultDensity * 36).toInt()
+        val iconRadiusPx = (currentDensity * 36).toInt()
 
         if (isUdfpsSupported) {
             deviceEntryIconViewModel.get().udfpsLocation.value?.let { udfpsLocation ->
